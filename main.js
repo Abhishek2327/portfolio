@@ -1,261 +1,546 @@
-// Typed.js - Typing animation
-var typed = new Typed(".text", {
-    strings: ["Full Stack Developer", "MERN Stack Developer", "Software Development Engineer", "Web Developer"],
-    typeSpeed: 80,
-    backSpeed: 60,
-    backDelay: 1500,
-    loop: true
-});
+/* ==========================================================
+   Abhishek Portfolio — Interactive Sky-to-Nightfall Logic
+   ========================================================== */
 
-// Mobile menu toggle
-const menuBtn = document.getElementById('menu-btn');
-const navbar = document.getElementById('navbar');
-
-if (menuBtn) {
-    menuBtn.addEventListener('click', () => {
-        navbar.classList.toggle('active');
-        menuBtn.querySelector('i').classList.toggle('bx-x');
-    });
-
-    // Close menu on link click
-    document.querySelectorAll('.navbar a').forEach(link => {
-        link.addEventListener('click', () => {
-            navbar.classList.remove('active');
-            menuBtn.querySelector('i').classList.remove('bx-x');
-        });
-    });
-}
-
-// Active nav link on scroll
-const sections = document.querySelectorAll('section');
-const navLinks = document.querySelectorAll('.navbar a');
-
-window.addEventListener('scroll', () => {
-    let current = '';
-    sections.forEach(section => {
-        const sectionTop = section.offsetTop - 150;
-        if (scrollY >= sectionTop) {
-            current = section.getAttribute('id');
-        }
-    });
-
-    navLinks.forEach(link => {
-        link.classList.remove('active');
-        if (link.getAttribute('href') === '#' + current) {
-            link.classList.add('active');
-        }
-    });
-
-    // Sticky header shadow
-    const header = document.getElementById('header');
-    if (header) {
-        if (window.scrollY > 80) {
-            header.style.boxShadow = '0 4px 20px rgba(0, 0, 0, 0.3)';
-        } else {
-            header.style.boxShadow = 'none';
-        }
+const PROJECTS = {
+    bloodlink: {
+        eyebrow: 'FULL STACK · JUNE 2026 – JULY 2026',
+        title: 'BloodLink',
+        accent: '#f2c94c',
+        summary: 'A full-stack blood donation management platform supporting donors, blood requests, and hospitals with automated email notifications and certificate generation.',
+        highlights: [
+            'Engineered 5+ core workflows for donors, blood requests, and hospitals using React, Node.js, Express, and MongoDB.',
+            'Built 5+ responsive pages with reusable components and structured routing for seamless navigation.',
+            'Automated 2+ manual workflows using Gmail SMTP and PDFKit for email notifications and certificate generation, cutting administrative effort by ~40%.'
+        ],
+        tech: ['React', 'Tailwind CSS', 'Node.js', 'Express.js', 'MongoDB', 'JWT', 'PDFKit', 'SSE'],
+        live: 'https://bloodlink-drab.vercel.app/',
+        github: 'https://github.com/Abhishek2327/-BloodLink',
+        previewClass: 'mockup-blood',
+        badge: 'BLOOD DONATION PLATFORM',
+        badgeClass: '',
+        domain: 'bloodlink-drab.vercel.app',
+        pills: ['JWT & SSE', 'PDFKit', 'Gmail SMTP'],
+        metrics: [
+            { value: '5+', label: 'Core workflows' },
+            { value: '~40%', label: 'Less admin effort' }
+        ]
+    },
+    leavepass: {
+        eyebrow: 'FULL STACK · 2026',
+        title: 'IIITU LeavePass',
+        accent: '#8fb0df',
+        summary: 'A full-stack campus leave management system with dedicated portals for students, parents, wardens, administrators, and security staff featuring encrypted OTP verification and QR passes.',
+        highlights: [
+            'Engineered multi-stage approval workflows across 5 dedicated role portals via REST APIs.',
+            'Implemented secure six-digit OTP authentication using PBKDF2-based salted hashing and AES-256-GCM encryption with attempt limits, expiry, and resend cooldowns.',
+            'Developed QR-based digital leave passes with token validation and exit/return tracking — backed by 81 passing regression tests including concurrent OTP verification.'
+        ],
+        tech: ['React', 'Node.js', 'Express.js', 'MongoDB', 'JWT', 'AES-256-GCM', 'PBKDF2'],
+        live: 'https://iiitu-leave-pass.vercel.app/login',
+        github: 'https://github.com/Abhishek2327',
+        previewClass: 'mockup-place',
+        badge: 'CAMPUS LEAVE SYSTEM',
+        badgeClass: 'badge-blue',
+        domain: 'iiitu-leave-pass.vercel.app',
+        pills: ['AES-256-GCM', 'PBKDF2 OTP', 'QR Passes'],
+        metrics: [
+            { value: '5', label: 'Role portals' },
+            { value: '81', label: 'Passing tests' }
+        ]
+    },
+    researchmind: {
+        eyebrow: 'MULTI-AGENT AI · AUGUST 2026',
+        title: 'ResearchMind',
+        accent: '#d1d5db',
+        summary: 'A four-agent AI research pipeline that automates end-to-end topic-to-report generation through coordinated Search, Reader, Writer, and Critic agents.',
+        highlights: [
+            'Architected a four-agent pipeline using Python, LangChain, and Groq API automating topic-to-report generation.',
+            'Integrated Tavily API and BeautifulSoup4 for web search, source extraction, and LLM-powered processing.',
+            'Built a Streamlit interface with real-time agent tracking and Markdown export in a single workflow.'
+        ],
+        tech: ['Python', 'LangChain', 'Groq API', 'Tavily API', 'BeautifulSoup4', 'Streamlit'],
+        github: 'https://github.com/Abhishek2327',
+        previewClass: 'mockup-research',
+        badge: 'MULTI-AGENT AI PIPELINE',
+        badgeClass: 'badge-grey',
+        domain: 'researchmind.ai',
+        pills: ['LangChain', 'Groq API', 'Tavily API', 'Streamlit'],
+        metrics: [
+            { value: '4 Agents', label: 'Search · Reader · Writer · Critic' },
+            { value: 'Markdown', label: 'Live tracking & export' }
+        ]
     }
-});
-
-// Portfolio filter
-const filterBtns = document.querySelectorAll('.filter-btn');
-const portfolioBoxes = document.querySelectorAll('.portfolio-box');
-
-filterBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
-        filterBtns.forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-
-        const filter = btn.getAttribute('data-filter');
-        portfolioBoxes.forEach(box => {
-            if (filter === 'all' || box.getAttribute('data-category') === filter) {
-                box.style.display = 'block';
-                box.style.animation = 'slideTop 0.5s ease forwards';
-            } else {
-                box.style.display = 'none';
-            }
-        });
-    });
-});
-
-// Intersection Observer for scroll animations
-const observerOptions = {
-    threshold: 0.1,
-    rootMargin: '0px 0px -50px 0px'
 };
 
-const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            entry.target.classList.add('show');
-        }
-    });
-}, observerOptions);
-
-document.querySelectorAll('.timeline-item, .portfolio-box, .achievement-card, .about-card, .skills-column').forEach(el => {
-    el.style.opacity = '0';
-    el.style.transform = 'translateY(30px)';
-    el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
-    observer.observe(el);
+document.addEventListener('DOMContentLoaded', () => {
+    initHeaderAndSpy();
+    initMobileDrawer();
+    initWordReveal();
+    initParallaxAndTimelines();
+    initProjectModal();
+    initContactToggle();
+    initDinoGame();
 });
 
-// Add 'show' class styles
-const style = document.createElement('style');
-style.textContent = '.show { opacity: 1 !important; transform: translateY(0) !important; }';
-document.head.appendChild(style);
+/* ==================== HEADER & SCROLL SPY ==================== */
+function initHeaderAndSpy() {
+    const header = document.getElementById('site-header');
+    const footer = document.getElementById('contact');
+    const navLinks = Array.from(document.querySelectorAll('#nav-links a'));
+    const sections = navLinks
+        .map(link => document.getElementById(link.dataset.section))
+        .filter(Boolean);
 
-// ==================== LIVE CODEFORCES RATING ====================
-async function fetchCodeforcesRating() {
-    try {
-        const res = await fetch('https://codeforces.com/api/user.info?handles=heshane');
-        const data = await res.json();
-        if (data.status === 'OK') {
-            const user = data.result[0];
-            const rating = user.rating || 1602;
-            const maxRating = user.maxRating || 1602;
-            const rank = user.rank || 'expert';
-
-            const cfRatingEl = document.getElementById('cf-rating');
-            const cfRankLabel = document.getElementById('cf-rank-label');
-
-            if (cfRatingEl) cfRatingEl.textContent = rating;
-            if (cfRankLabel) {
-                cfRankLabel.textContent = rank.charAt(0).toUpperCase() + rank.slice(1);
+    function update() {
+        const y = window.scrollY;
+        if (header) {
+            header.classList.toggle('scrolled', y > 260);
+            if (footer) {
+                const rect = footer.getBoundingClientRect();
+                header.classList.toggle('on-night', rect.top < 72);
             }
         }
-    } catch (e) {
-        // fallback: keep static values already in HTML
-    }
-}
 
-// ==================== LIVE LEETCODE RATING ====================
-async function fetchLeetCodeRating() {
-    try {
-        const res = await fetch('https://leetcode-stats-api.herokuapp.com/Heshane-11');
-        const data = await res.json();
-        if (data.status === 'success') {
-            const lcRatingEl = document.getElementById('lc-rating');
-            if (lcRatingEl && data.ranking) {
-                // Keep the stored max rating, just update solved count if available
+        let activeId = '';
+        for (const section of sections) {
+            const top = section.getBoundingClientRect().top;
+            if (top <= window.innerHeight * 0.42) {
+                activeId = section.id;
             }
         }
-    } catch (e) {
-        // fallback: keep static 2069 already in HTML
-    }
-}
-
-// ==================== VISITOR COUNTER ====================
-async function fetchVisitorCount() {
-    const el = document.getElementById('visitor-count');
-    if (!el) return;
-
-    // Increment local count
-    let localCount = parseInt(localStorage.getItem('portfolio_visits') || '0') + 1;
-    localStorage.setItem('portfolio_visits', localCount);
-
-    try {
-        const res = await fetch('https://api.counterapi.dev/v1/heshane11/portfolio/up', {
-            method: 'GET'
+        navLinks.forEach(link => {
+            link.classList.toggle('active', link.dataset.section === activeId);
         });
-        const data = await res.json();
-        if (data && data.count) {
-            el.textContent = data.count.toLocaleString();
-        } else {
-            el.textContent = localCount.toLocaleString();
-        }
-    } catch (e) {
-        el.textContent = localCount.toLocaleString();
     }
+
+    window.addEventListener('scroll', update, { passive: true });
+    update();
 }
 
-// Run on load
-// fetchCodeforcesRating();
-// fetchLeetCodeRating();
-fetchVisitorCount();
+/* ==================== MOBILE DRAWER ==================== */
+function initMobileDrawer() {
+    const btn = document.getElementById('mobile-menu-btn');
+    const drawer = document.getElementById('mobile-drawer');
+    if (!btn || !drawer) return;
 
-// ==================== ANIMATED PARTICLES BACKGROUND ====================
-function initParticles() {
-    const canvas = document.getElementById('particles-canvas');
-    if (!canvas) return;
-    const ctx = canvas.getContext('2d');
-    let width = window.innerWidth;
-    let height = window.innerHeight;
-    
-    canvas.width = width;
-    canvas.height = height;
-
-    const particles = [];
-    const particleCount = 100;
-    const connectionDistance = 120;
-    
-    class Particle {
-        constructor() {
-            this.x = Math.random() * width;
-            this.y = Math.random() * height;
-            this.vx = (Math.random() - 0.5) * 0.45;
-            this.vy = (Math.random() - 0.5) * 0.45;
-            this.radius = Math.random() * 2 + 1;
-        }
-
-        update() {
-            this.x += this.vx;
-            this.y += this.vy;
-
-            if (this.x < 0 || this.x > width) this.vx = -this.vx;
-            if (this.y < 0 || this.y > height) this.vy = -this.vy;
-        }
-
-        draw() {
-            ctx.beginPath();
-            ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
-            ctx.fillStyle = 'rgba(0, 238, 255, 0.4)';
-            ctx.fill();
-        }
+    function close() {
+        btn.classList.remove('open');
+        drawer.classList.remove('open');
+        btn.setAttribute('aria-expanded', 'false');
+        drawer.setAttribute('aria-hidden', 'true');
     }
 
-    for (let i = 0; i < particleCount; i++) {
-        particles.push(new Particle());
-    }
-
-    function animate() {
-        ctx.clearRect(0, 0, width, height);
-
-        for (let i = 0; i < particles.length; i++) {
-            const p = particles[i];
-            p.update();
-            p.draw();
-
-            // Connect nearby particles
-            for (let j = i + 1; j < particles.length; j++) {
-                const p2 = particles[j];
-                const dx = p.x - p2.x;
-                const dy = p.y - p2.y;
-                const dist = Math.sqrt(dx * dx + dy * dy);
-
-                if (dist < connectionDistance) {
-                    const alpha = (1 - dist / connectionDistance) * 0.15;
-                    ctx.beginPath();
-                    ctx.moveTo(p.x, p.y);
-                    ctx.lineTo(p2.x, p2.y);
-                    ctx.strokeStyle = `rgba(0, 238, 255, ${alpha})`;
-                    ctx.lineWidth = 0.8;
-                    ctx.stroke();
-                }
-            }
-        }
-        requestAnimationFrame(animate);
-    }
-
-    window.addEventListener('resize', () => {
-        width = window.innerWidth;
-        height = window.innerHeight;
-        canvas.width = width;
-        canvas.height = height;
+    btn.addEventListener('click', () => {
+        const isOpen = drawer.classList.toggle('open');
+        btn.classList.toggle('open', isOpen);
+        btn.setAttribute('aria-expanded', String(isOpen));
+        drawer.setAttribute('aria-hidden', String(!isOpen));
     });
 
-    animate();
+    drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', close));
 }
 
-document.addEventListener('DOMContentLoaded', initParticles);
-initParticles();
+/* ==================== SCROLL-LINKED WORD REVEAL ==================== */
+function initWordReveal() {
+    const el = document.getElementById('reveal-statement');
+    if (!el) return;
 
+    const words = el.textContent.trim().split(/\s+/);
+    el.innerHTML = words.map(w => `<span class="word">${w}</span>`).join(' ');
+    const wordEls = Array.from(el.querySelectorAll('.word'));
+
+    function update() {
+        const rect = el.getBoundingClientRect();
+        const vh = window.innerHeight;
+        const start = vh * 0.88;
+        const end = vh * 0.3;
+        const progress = Math.max(0, Math.min(1, (start - rect.top) / (start - end)));
+        const litCount = Math.round(progress * wordEls.length);
+
+        wordEls.forEach((span, idx) => {
+            span.classList.toggle('lit', idx < litCount);
+        });
+    }
+
+    window.addEventListener('scroll', update, { passive: true });
+    update();
+}
+
+/* ==================== PARALLAX CLOUDS & AIRPLANE TIMELINES ==================== */
+function initParallaxAndTimelines() {
+    const parallaxEls = Array.from(document.querySelectorAll('[data-parallax]'));
+    const timelines = Array.from(document.querySelectorAll('[data-timeline]')).map(el => {
+        const path = el.querySelector('.flight-path-progress');
+        const plane = el.querySelector('.flight-plane');
+        const milestones = Array.from(el.querySelectorAll('.milestone'));
+        const length = path ? path.getTotalLength() : 0;
+        if (path && length) {
+            path.style.strokeDasharray = `${length}`;
+            path.style.strokeDashoffset = `${length}`;
+        }
+        return { el, path, plane, milestones, length };
+    });
+
+    let ticking = false;
+
+    function render() {
+        const vh = window.innerHeight;
+
+        parallaxEls.forEach(el => {
+            const speed = parseFloat(el.dataset.parallax || '0');
+            const rect = el.getBoundingClientRect();
+            const offset = (rect.top - vh * 0.5) * speed;
+            el.style.translate = `0 ${offset.toFixed(1)}px`;
+        });
+
+        timelines.forEach(t => {
+            const rect = t.el.getBoundingClientRect();
+            const start = vh * 0.78;
+            const end = vh * 0.25;
+            const raw = (start - rect.top) / Math.max(1, rect.height - (end - start) * 0.4);
+            const progress = Math.max(0, Math.min(1, raw));
+
+            if (t.path && t.length) {
+                t.path.style.strokeDashoffset = `${t.length * (1 - progress)}`;
+
+                if (t.plane) {
+                    const pt = t.path.getPointAtLength(t.length * progress);
+                    const nextPt = t.path.getPointAtLength(Math.min(t.length, t.length * progress + 1.5));
+                    const angle = Math.atan2(nextPt.y - pt.y, nextPt.x - pt.x) * (180 / Math.PI) + 90;
+                    t.plane.style.left = `${pt.x}%`;
+                    t.plane.style.top = `${pt.y}%`;
+                    t.plane.style.transform = `translate(-50%, -50%) rotate(${angle}deg)`;
+                }
+            }
+
+            const count = t.milestones.length;
+            t.milestones.forEach((m, i) => {
+                const threshold = count === 1 ? 0.1 : (i / count) * 0.85 + 0.04;
+                m.classList.toggle('reached', progress >= threshold);
+            });
+        });
+
+        ticking = false;
+    }
+
+    function onScroll() {
+        if (!ticking) {
+            ticking = true;
+            requestAnimationFrame(render);
+        }
+    }
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+    render();
+}
+
+/* ==================== PROJECT DETAIL MODAL ==================== */
+function initProjectModal() {
+    const modal = document.getElementById('project-modal');
+    if (!modal) return;
+
+    const topBar = document.getElementById('modal-top-bar');
+    const closeBtn = document.getElementById('modal-close');
+    const visual = document.getElementById('modal-visual');
+    const eyebrow = document.getElementById('modal-eyebrow');
+    const title = document.getElementById('modal-title');
+    const summary = document.getElementById('modal-summary');
+    const highlights = document.getElementById('modal-highlights');
+    const tech = document.getElementById('modal-tech');
+    const links = document.getElementById('modal-links');
+    let lastTrigger = null;
+
+    function openModal(key, trigger) {
+        const data = PROJECTS[key];
+        if (!data) return;
+
+        lastTrigger = trigger;
+        topBar.style.background = data.accent;
+        eyebrow.textContent = data.eyebrow;
+        title.textContent = data.title;
+        summary.textContent = data.summary;
+
+        highlights.innerHTML = data.highlights.map(h => `<li>${h}</li>`).join('');
+        tech.innerHTML = data.tech.map(t => `<span>${t}</span>`).join('');
+        links.innerHTML = `
+            ${data.live ? `<a href="${data.live}" target="_blank" rel="noopener noreferrer" class="modal-btn">Live Demo &#8599;</a>` : ''}
+            <a href="${data.github}" target="_blank" rel="noopener noreferrer" class="modal-btn">
+                GitHub &#8599;
+            </a>
+        `;
+
+        visual.innerHTML = `
+            <div class="mockup-window" style="width:100%;">
+                <div class="mockup-bar">
+                    <span></span><span></span><span></span>
+                    <small>${data.domain}</small>
+                </div>
+                <div class="mockup-body ${data.previewClass}">
+                    <div class="mockup-badge ${data.badgeClass}">${data.badge}</div>
+                    <div class="mockup-title">${data.title}</div>
+                    <div class="mockup-pills">${data.pills.map(p => `<span>${p}</span>`).join('')}</div>
+                    <div class="mockup-metrics">
+                        ${data.metrics.map(m => `<div><strong>${m.value}</strong><small>${m.label}</small></div>`).join('')}
+                    </div>
+                </div>
+            </div>
+        `;
+
+        modal.hidden = false;
+        document.body.classList.add('modal-open');
+        closeBtn.focus();
+    }
+
+    function closeModal() {
+        modal.hidden = true;
+        document.body.classList.remove('modal-open');
+        if (lastTrigger) lastTrigger.focus();
+    }
+
+    document.querySelectorAll('[data-project]').forEach(btn => {
+        btn.addEventListener('click', () => openModal(btn.dataset.project, btn));
+    });
+
+    closeBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', e => {
+        if (e.target === modal) closeModal();
+    });
+    document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && !modal.hidden) closeModal();
+    });
+}
+
+/* ==================== CONTACT FORM TOGGLE ==================== */
+function initContactToggle() {
+    const toggle = document.getElementById('toggle-contact-form');
+    const wrap = document.getElementById('footer-form-wrap');
+    if (!toggle || !wrap) return;
+
+    toggle.addEventListener('click', () => {
+        const isHidden = wrap.hidden;
+        wrap.hidden = !isHidden;
+        toggle.setAttribute('aria-expanded', String(isHidden));
+        toggle.textContent = isHidden ? 'Hide message form' : 'Send a message';
+        if (isHidden) {
+            const firstInput = wrap.querySelector('input');
+            if (firstInput) firstInput.focus();
+        }
+    });
+}
+
+/* ==================== PLAYABLE DINO MINI-GAME ==================== */
+function initDinoGame() {
+    const canvas = document.getElementById('dino-canvas');
+    const playBtn = document.getElementById('play-dino-btn');
+    const statusEl = document.getElementById('dino-status');
+    const scoreEl = document.getElementById('score-current');
+    const bestEl = document.getElementById('score-best');
+    if (!canvas) return;
+
+    const ctx = canvas.getContext('2d');
+    const BEST_KEY = 'abhishek_dino_best';
+    let best = parseInt(localStorage.getItem(BEST_KEY) || '0', 10) || 0;
+    if (bestEl) bestEl.textContent = String(best);
+
+    const GROUND = 98;
+    const dino = { x: 82, y: GROUND, vy: 0, w: 28, h: 30, grounded: true };
+    let obstacles = [];
+    let score = 0;
+    let speed = 5.4;
+    let frame = 0;
+    let spawnTimer = 70;
+    let running = false;
+    let gameOver = false;
+    let rafId = null;
+
+    function resize() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const width = canvas.clientWidth || 1200;
+        canvas.width = width * dpr;
+        canvas.height = 110 * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        draw();
+    }
+
+    function resetGame(autoStart = false) {
+        dino.y = GROUND;
+        dino.vy = 0;
+        dino.grounded = true;
+        obstacles = [];
+        score = 0;
+        speed = 5.4;
+        frame = 0;
+        spawnTimer = 65;
+        gameOver = false;
+        running = autoStart;
+        if (scoreEl) scoreEl.textContent = '0';
+        if (statusEl) {
+            statusEl.innerHTML = running
+                ? 'Running! Press <kbd>Space</kbd> / <kbd>&uarr;</kbd> to jump.'
+                : 'Tap or press <kbd>Space</kbd> / <kbd>&uarr;</kbd> to jump over <code>&lt;/&gt;</code> obstacles. Press <kbd>Esc</kbd> to reset.';
+        }
+        draw();
+        if (running && !rafId) loop();
+    }
+
+    function jump() {
+        if (gameOver) {
+            resetGame(true);
+            return;
+        }
+        if (!running) {
+            running = true;
+            if (statusEl) statusEl.innerHTML = 'Running! Press <kbd>Space</kbd> / <kbd>&uarr;</kbd> to jump.';
+            if (!rafId) loop();
+        }
+        if (dino.grounded) {
+            dino.vy = -10.8;
+            dino.grounded = false;
+        }
+    }
+
+    function drawDino(x, bottomY) {
+        const legSwap = running && dino.grounded && Math.floor(frame / 6) % 2 === 0;
+        ctx.fillStyle = '#f8fafc';
+        // Head
+        ctx.fillRect(x + 12, bottomY - 30, 14, 10);
+        ctx.fillStyle = '#0e1522';
+        ctx.fillRect(x + 16, bottomY - 28, 3, 3);
+        ctx.fillStyle = '#f8fafc';
+        // Body
+        ctx.fillRect(x + 5, bottomY - 20, 14, 13);
+        // Tail
+        ctx.fillRect(x, bottomY - 19, 5, 5);
+        ctx.fillRect(x - 3, bottomY - 22, 3, 4);
+        // Tiny arm
+        ctx.fillRect(x + 19, bottomY - 17, 4, 3);
+        // Legs
+        if (legSwap) {
+            ctx.fillRect(x + 7, bottomY - 7, 4, 7);
+            ctx.fillRect(x + 14, bottomY - 7, 4, 4);
+        } else {
+            ctx.fillRect(x + 7, bottomY - 7, 4, 4);
+            ctx.fillRect(x + 14, bottomY - 7, 4, 7);
+        }
+    }
+
+    function draw() {
+        const w = canvas.clientWidth || 1200;
+        ctx.clearRect(0, 0, w, 110);
+
+        // Ground line
+        ctx.strokeStyle = 'rgba(226, 232, 240, 0.35)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(0, GROUND + 0.5);
+        ctx.lineTo(w, GROUND + 0.5);
+        ctx.stroke();
+
+        // Draw obstacles (</> code symbols)
+        ctx.font = '700 20px "JetBrains Mono", monospace';
+        ctx.textBaseline = 'bottom';
+        obstacles.forEach(ob => {
+            ctx.fillStyle = ob.color;
+            ctx.fillText(ob.label, ob.x, GROUND);
+        });
+
+        drawDino(dino.x, dino.y);
+
+        if (gameOver) {
+            ctx.fillStyle = '#f2c94c';
+            ctx.font = '600 13px "JetBrains Mono", monospace';
+            ctx.textAlign = 'center';
+            ctx.fillText('GAME OVER — TAP OR PRESS SPACE TO RETRY', w / 2, 42);
+            ctx.textAlign = 'start';
+        }
+    }
+
+    function loop() {
+        if (!running) {
+            rafId = null;
+            return;
+        }
+        frame++;
+        const w = canvas.clientWidth || 1200;
+
+        // Physics
+        dino.vy += 0.58;
+        dino.y += dino.vy;
+        if (dino.y >= GROUND) {
+            dino.y = GROUND;
+            dino.vy = 0;
+            dino.grounded = true;
+        }
+
+        // Spawn obstacles
+        spawnTimer--;
+        if (spawnTimer <= 0) {
+            const labels = ['</>', '{ }', '01'];
+            const label = labels[Math.floor(Math.random() * labels.length)];
+            obstacles.push({
+                x: w + 30,
+                w: 32,
+                h: 18,
+                label,
+                color: label === '</>' ? '#f2c94c' : '#b8cbe8'
+            });
+            spawnTimer = Math.max(46, Math.floor(82 - speed * 2 + Math.random() * 44));
+        }
+
+        // Move & collide
+        for (let i = obstacles.length - 1; i >= 0; i--) {
+            const ob = obstacles[i];
+            ob.x -= speed;
+
+            const hitX = dino.x + 20 > ob.x + 4 && dino.x + 4 < ob.x + ob.w - 4;
+            const hitY = dino.y > GROUND - ob.h;
+            if (hitX && hitY) {
+                running = false;
+                gameOver = true;
+                if (score > best) {
+                    best = score;
+                    localStorage.setItem(BEST_KEY, String(best));
+                    if (bestEl) bestEl.textContent = String(best);
+                }
+                if (statusEl) statusEl.textContent = `Game over — Score ${score}. Best ${best}. Press Space or tap to retry.`;
+                draw();
+                rafId = null;
+                return;
+            }
+
+            if (ob.x < -60) {
+                obstacles.splice(i, 1);
+                score++;
+                if (scoreEl) scoreEl.textContent = String(score);
+                speed = Math.min(10.5, 5.4 + score * 0.14);
+            }
+        }
+
+        draw();
+        rafId = requestAnimationFrame(loop);
+    }
+
+    canvas.addEventListener('click', jump);
+    if (playBtn) playBtn.addEventListener('click', () => {
+        canvas.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        resetGame(true);
+    });
+
+    document.addEventListener('keydown', e => {
+        const tag = (e.target && e.target.tagName) || '';
+        if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+
+        const footerVisible = canvas.getBoundingClientRect().top < window.innerHeight;
+        if ((e.code === 'Space' || e.code === 'ArrowUp') && footerVisible) {
+            e.preventDefault();
+            jump();
+        } else if (e.code === 'Escape' && (running || gameOver)) {
+            resetGame(false);
+        }
+    });
+
+    window.addEventListener('resize', resize);
+    resize();
+}
