@@ -184,7 +184,7 @@ button {
     pointer-events: none;
 }
 
-.site-header>* {
+.site-header > * {
     pointer-events: auto;
 }
 
@@ -408,13 +408,15 @@ button {
 /* ==================== SKY JOURNEY BACKDROP & CLOUDS ==================== */
 .sky-journey {
     position: relative;
-    background: linear-gradient(180deg,
-            #cfe2fb 0%,
-            #ddebfc 14%,
-            #e8f2ff 30%,
-            #d6e8fd 54%,
-            #ddebfd 78%,
-            #c8defa 100%);
+    background: linear-gradient(
+        180deg,
+        #cfe2fb 0%,
+        #ddebfc 14%,
+        #e8f2ff 30%,
+        #d6e8fd 54%,
+        #ddebfd 78%,
+        #c8defa 100%
+    );
     overflow: clip;
 }
 
@@ -434,61 +436,13 @@ button {
     will-change: transform;
 }
 
-.cloud-1 {
-    width: 560px;
-    height: 220px;
-    top: 4%;
-    left: -120px;
-    opacity: 0.85;
-}
-
-.cloud-2 {
-    width: 640px;
-    height: 250px;
-    top: 10%;
-    right: -160px;
-    opacity: 0.78;
-}
-
-.cloud-3 {
-    width: 520px;
-    height: 210px;
-    top: 27%;
-    left: -100px;
-    opacity: 0.72;
-}
-
-.cloud-4 {
-    width: 680px;
-    height: 260px;
-    top: 38%;
-    right: -180px;
-    opacity: 0.7;
-}
-
-.cloud-5 {
-    width: 540px;
-    height: 220px;
-    top: 58%;
-    left: -110px;
-    opacity: 0.65;
-}
-
-.cloud-6 {
-    width: 620px;
-    height: 240px;
-    top: 72%;
-    right: -140px;
-    opacity: 0.7;
-}
-
-.cloud-7 {
-    width: 720px;
-    height: 260px;
-    bottom: 2%;
-    left: 12%;
-    opacity: 0.55;
-}
+.cloud-1 { width: 560px; height: 220px; top: 4%; left: -120px; opacity: 0.85; }
+.cloud-2 { width: 640px; height: 250px; top: 10%; right: -160px; opacity: 0.78; }
+.cloud-3 { width: 520px; height: 210px; top: 27%; left: -100px; opacity: 0.72; }
+.cloud-4 { width: 680px; height: 260px; top: 38%; right: -180px; opacity: 0.7; }
+.cloud-5 { width: 540px; height: 220px; top: 58%; left: -110px; opacity: 0.65; }
+.cloud-6 { width: 620px; height: 240px; top: 72%; right: -140px; opacity: 0.7; }
+.cloud-7 { width: 720px; height: 260px; bottom: 2%; left: 12%; opacity: 0.55; }
 
 /* ==================== AIRMAIL STRIPES & CARDS ==================== */
 .airmail-card {
@@ -523,63 +477,75 @@ button {
 }
 
 .stripe-hero {
-    background: repeating-linear-gradient(-45deg,
-            var(--navy-ink) 0px,
-            var(--navy-ink) 12px,
-            #fff 12px,
-            #fff 22px,
-            var(--yellow) 22px,
-            var(--yellow) 34px,
-            #fff 34px,
-            #fff 44px);
+    background: repeating-linear-gradient(
+        -45deg,
+        var(--navy-ink) 0px,
+        var(--navy-ink) 12px,
+        #fff 12px,
+        #fff 22px,
+        var(--yellow) 22px,
+        var(--yellow) 34px,
+        #fff 34px,
+        #fff 44px
+    );
 }
 
 .stripe-yellow {
-    background: repeating-linear-gradient(-45deg,
-            var(--yellow) 0px,
-            var(--yellow) 12px,
-            #fff 12px,
-            #fff 22px);
+    background: repeating-linear-gradient(
+        -45deg,
+        var(--yellow) 0px,
+        var(--yellow) 12px,
+        #fff 12px,
+        #fff 22px
+    );
 }
 
 .stripe-blue {
-    background: repeating-linear-gradient(-45deg,
-            var(--blue-deep) 0px,
-            var(--blue-deep) 12px,
-            #fff 12px,
-            #fff 22px);
+    background: repeating-linear-gradient(
+        -45deg,
+        var(--blue-deep) 0px,
+        var(--blue-deep) 12px,
+        #fff 12px,
+        #fff 22px
+    );
 }
 
 .stripe-grey {
-    background: repeating-linear-gradient(-45deg,
-            var(--cool-grey) 0px,
-            var(--cool-grey) 12px,
-            #fff 12px,
-            #fff 22px);
+    background: repeating-linear-gradient(
+        -45deg,
+        var(--cool-grey) 0px,
+        var(--cool-grey) 12px,
+        #fff 12px,
+        #fff 22px
+    );
 }
 
 .stripe-tri-yellow {
-    background: repeating-linear-gradient(-45deg,
-            var(--navy-ink) 0px,
-            var(--navy-ink) 11px,
-            #fff 11px,
-            #fff 19px,
-            var(--yellow) 19px,
-            var(--yellow) 30px,
-            #fff 30px,
-            #fff 38px);
+    background: repeating-linear-gradient(
+        -45deg,
+        var(--navy-ink) 0px,
+        var(--navy-ink) 11px,
+        #fff 11px,
+        #fff 19px,
+        var(--yellow) 19px,
+        var(--yellow) 30px,
+        #fff 30px,
+        #fff 38px
+    );
 }
 
 .stripe-tri-blue {
-    background: repeating-linear-gradient(-45deg,
-            var(--navy-ink) 0px,
-            var(--navy-ink) 11px,
-            #fff 11px,
-            #fff 19px,
-            var(--blue-deep) 19px,
-            var(--blue-deep) 30px,
-            #fff 30px,
-            #fff 38px);
+    background: repeating-linear-gradient(
+        -45deg,
+        var(--navy-ink) 0px,
+        var(--navy-ink) 11px,
+        #fff 11px,
+        #fff 19px,
+        var(--blue-deep) 19px,
+        var(--blue-deep) 30px,
+        #fff 30px,
+        #fff 38px
+    );
 }
 
 .tilt-left {
@@ -875,15 +841,8 @@ button {
 }
 
 @keyframes floatBadge {
-
-    0%,
-    100% {
-        transform: rotate(5deg) translateY(0);
-    }
-
-    50% {
-        transform: rotate(3deg) translateY(-6px);
-    }
+    0%, 100% { transform: rotate(5deg) translateY(0); }
+    50% { transform: rotate(3deg) translateY(-6px); }
 }
 
 .hero-bottom-bar {
@@ -1088,17 +1047,17 @@ button {
 
 .mockup-blood {
     background: radial-gradient(circle at 85% 15%, rgba(242, 201, 76, 0.24), transparent 55%),
-        linear-gradient(145deg, #1b2434 0%, #101722 100%);
+                linear-gradient(145deg, #1b2434 0%, #101722 100%);
 }
 
 .mockup-place {
     background: radial-gradient(circle at 85% 15%, rgba(143, 176, 223, 0.28), transparent 55%),
-        linear-gradient(145deg, #16243a 0%, #0e1624 100%);
+                linear-gradient(145deg, #16243a 0%, #0e1624 100%);
 }
 
 .mockup-research {
     background: radial-gradient(circle at 85% 15%, rgba(209, 213, 219, 0.22), transparent 55%),
-        linear-gradient(145deg, #1e2733 0%, #10151d 100%);
+                linear-gradient(145deg, #1e2733 0%, #10151d 100%);
 }
 
 .mockup-badge.badge-grey {
@@ -1470,26 +1429,9 @@ button {
     filter: blur(26px);
 }
 
-.n-cloud-1 {
-    width: 520px;
-    height: 220px;
-    top: 8%;
-    left: -100px;
-}
-
-.n-cloud-2 {
-    width: 620px;
-    height: 240px;
-    top: 18%;
-    right: -140px;
-}
-
-.n-cloud-3 {
-    width: 480px;
-    height: 180px;
-    bottom: 20%;
-    left: 30%;
-}
+.n-cloud-1 { width: 520px; height: 220px; top: 8%; left: -100px; }
+.n-cloud-2 { width: 620px; height: 240px; top: 18%; right: -140px; }
+.n-cloud-3 { width: 480px; height: 180px; bottom: 20%; left: 30%; }
 
 .footer-top {
     position: relative;
@@ -1739,15 +1681,8 @@ button {
 }
 
 @keyframes modalIn {
-    from {
-        opacity: 0;
-        transform: scale(0.95) translateY(12px);
-    }
-
-    to {
-        opacity: 1;
-        transform: scale(1) translateY(0);
-    }
+    from { opacity: 0; transform: scale(0.95) translateY(12px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
 }
 
 .modal-top-bar {
@@ -1985,10 +1920,7 @@ button {
 }
 
 @media (prefers-reduced-motion: reduce) {
-
-    *,
-    *::before,
-    *::after {
+    *, *::before, *::after {
         animation-duration: 0.01ms !important;
         transition-duration: 0.01ms !important;
         scroll-behavior: auto !important;
